@@ -1119,7 +1119,9 @@ $('#clips').addEventListener('click',function(e){ var b=e.target.closest('button
 
 /* облака: живые ответы из опроса + запасной ручной ввод */
 var SERVER={leader:[],partner:[],speaker:[]}, TOTAL={leader:0,partner:0,speaker:0};
-var MANUAL=load('manual',{leader:[],partner:[],speaker:[]});
+var DEFAULT_POLL_URL="https://script.google.com/macros/s/AKfycbxwvHApsVigQMV1IDPIdMJR9W4acmJi3M0IScym4-BCwE1fWznCr2GpXguAcgZDSMqQfQ/exec";
+var manualStorageKey='manual:'+DEFAULT_POLL_URL;
+var MANUAL=load(manualStorageKey,{leader:[],partner:[],speaker:[]});
 var picks={}, mctx=document.createElement('canvas').getContext('2d');
 function norm(w){return String(w).toLowerCase().replace(/ё/g,'е').replace(/[«»"'.!?,;:()]+/g,'').replace(/\s+/g,' ').trim()}
 function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
@@ -1165,12 +1167,12 @@ function layoutCloud(el){
 $$('.cloud').forEach(function(el){ el.addEventListener('click',function(e){ var w=e.target.closest('.w'); if(!w) return; e.stopPropagation(); var k=el.dataset.cloud; picks[k]=picks[k]||Object.create(null); picks[k][w.dataset.k]=!picks[k][w.dataset.k]; layoutCloud(el); }); });
 function curCloud(){ var sl=slides[cur]; var c=sl.querySelector('.cloud'); if(!c) return null; return c; }
 $('#cloudIn').addEventListener('keydown',function(e){ e.stopPropagation();
-  if(e.key==='Enter'){ var c=curCloud(); if(!c) return; this.value.split(/[,;\n]+/).forEach(function(p){ if(p.trim()) MANUAL[c.dataset.cloud].push(p.trim()) }); save('manual',MANUAL); this.value=''; layoutCloud(c); }
+  if(e.key==='Enter'){ var c=curCloud(); if(!c) return; this.value.split(/[,;\n]+/).forEach(function(p){ if(p.trim()) MANUAL[c.dataset.cloud].push(p.trim()) }); save(manualStorageKey,MANUAL); this.value=''; layoutCloud(c); }
   if(e.key==='Escape'){ $('#cloudbar').classList.remove('show'); this.blur(); } });
 $('#cloudHide').addEventListener('click',function(){ $('#cloudbar').classList.remove('show'); });
 
 /* связь с опросом (Google Apps Script) */
-var CF=load('pagesCfg',{}), presenterKey='', DEFAULT_POLL_URL="https://script.google.com/macros/s/AKfycbywhfbkzOMaVosRuyeCFx8gAZYtL1cHFiqNsCPiIIbIFyAjPCAnUaRA6LdMBks9RG7gUw/exec";
+var CF=load('pagesCfg',{}), presenterKey='';
 var presenterMode=new URLSearchParams(location.search).get('presenter')==='1';
 var CLOUD_SLIDES={'s-cloud1':'leader','s-cloud2':'partner','s-cloud3':'speaker'};
 var lastQ=null, pollIv=null, online=false, questionRequests=Promise.resolve();
@@ -1273,7 +1275,7 @@ $('#pollClear').addEventListener('click',function(){
     TOTAL={leader:0,partner:0,speaker:0};
     MANUAL={leader:[],partner:[],speaker:[]};
     picks={};
-    save('manual',MANUAL);
+    save(manualStorageKey,MANUAL);
     $$('.cloud').forEach(function(c){ c.classList.remove('has-pick'); });
     var c=curCloud();
     if(c) layoutCloud(c);
