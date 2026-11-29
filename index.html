@@ -278,12 +278,13 @@ body{background:#0f121b;color:var(--ink);font-family:var(--sans);overflow:hidden
 .vframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity .7s}
 .vframe.playing{border-color:transparent}
 .vframe.playing video{opacity:1}
+.vframe video::cue{font:600 42px/1.25 Arial,sans-serif;color:white;background:rgba(0,0,0,.78)}
 .vcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;transition:opacity .6s;color:var(--cream);padding:0 120px}
 .vframe.playing .vcard{opacity:0;pointer-events:none}
 .vcard .film{font:700 120px/1.04 var(--serif);text-wrap:balance}
 .vcard .meta{font:700 21px/1.2 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
 .vcard .scene{font:italic 400 40px/1.35 var(--serif);color:var(--mist);max-width:1200px}
-.vcard .play{width:110px;height:110px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;margin-top:10px}
+.vcard .play{cursor:pointer;background:transparent;width:110px;height:110px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;margin-top:10px}
 .vcard .play:after{content:"";border-left:34px solid var(--gold);border-top:20px solid transparent;border-bottom:20px solid transparent;margin-left:8px}
 .vcard .miss{margin-top:12px;font:400 21px/1.3 var(--sans);color:var(--mute-d);border:1.5px dashed #4a5168;border-radius:999px;padding:12px 26px;cursor:pointer;background:none}
 .vframe .endnote{position:absolute;right:30px;bottom:22px;font:400 22px/1 var(--sans);color:var(--mute-d);opacity:0;transition:opacity .5s}
@@ -864,7 +865,7 @@ body{background:#0f121b;color:var(--ink);font-family:var(--sans);overflow:hidden
   </div>
 </section>
 
-<section class="slide lt" id="s-third" data-title="Третье: вы — часть ситуации" data-cues="«Третье. Помните: вы — часть ситуации».|«Вы думаете, что видите, какой он, этот человек. Но вы видите, только то, какой он с вами».|«А вы — не нейтральный наблюдатель. Вы — тот, кто смотрит, кто молчит, кто перебивает, кто торопится, кто уже что-то решил про него».|«И его поведение — это отчасти ответ на ваше мнение о нём». → дальше видео «12».">
+<section class="slide lt" id="s-third" data-title="Третье: вы — часть ситуации" data-cues="«Третье. Помните: вы — часть ситуации».|«Вы думаете, что видите, какой он, этот человек. Но вы видите, только то, какой он с вами».|«А вы — не нейтральный наблюдатель. Вы — тот, кто смотрит, кто молчит, кто перебивает, кто торопится, кто уже что-то решил про него».|«И его поведение — это отчасти ответ на ваше мнение о нём». → дальше видео «Сочинение».">
   <div class="eb">Три вещи, которые работают · третье</div>
   <div class="t2">Помните: вы — часть ситуации</div>
   <div class="whow">
@@ -878,7 +879,7 @@ body{background:#0f121b;color:var(--ink);font-family:var(--sans);overflow:hidden
   </div>
 </section>
 
-<section class="slide video" id="v-twelve" data-clip="twelve" data-title="Видео: «12»"></section>
+<section class="slide video" id="v-essay" data-clip="telenor-essay" data-title="Видео: «Сочинение»"></section>
 
 <section class="slide gd center" id="s-isee" data-title="«Я людей вижу. И всё-таки…»" data-cues="«Я не предлагаю вам усомниться во всём своем опыте. Если вы двадцать лет работаете с людьми — вы действительно многое видите».|«Но я предлагаю добавить к этому опыту одну фразу:»|«„Я людей вижу. И всё-таки я могу ошибаться“».">
   <div class="tx" style="color:#3b2d12;max-width:1400px">Я не предлагаю вам усомниться во всём своём опыте. Если вы двадцать лет работаете с людьми — вы действительно многое видите.</div>
@@ -915,14 +916,14 @@ body{background:#0f121b;color:var(--ink);font-family:var(--sans);overflow:hidden
   <div class="row" style="justify-content:space-between"><h2>Пульт показа</h2><button class="btn" id="pultClose">Закрыть · Esc</button></div>
 
   <h3>1 · Опрос через QR-код</h3>
-  <p>Один QR-код открывает текущую Google Форму. Для управления вопросами и показа ответов введите ключ ведущего.</p>
+  <p>Один QR-код открывает текущий вопрос Google-опроса. Введите ключ ведущего, чтобы переключать вопросы и сбрасывать ответы.</p>
   <div class="grid2">
     <label>Ключ ведущего<input type="password" id="pollKey" autocomplete="off" spellcheck="false"></label>
   </div>
-  <div class="row" style="margin-top:12px"><button class="btn" id="pollTest">Проверить связь</button><button class="btn" id="pollClear">Начать новое голосование</button><span class="stat" id="pollStat"></span></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="pollTest">Проверить связь</button><button class="btn" id="pollClear">Сбросить ответы</button><span class="stat" id="pollStat"></span></div>
 
-  <h3>2 · Видео «12»</h3>
-  <p>Проще всего: вырезать фрагмент заранее и положить рядом с файлом презентации в папку <b>video</b> под именем twelve.mp4 — он подхватится сам. Можно и целый фильм: нажмите «Файл…», презентация начнёт с «с» и остановится на «по». Для нарезанного файла поле «с» оставьте пустым.</p>
+  <h3>2 · Видео «Сочинение»</h3>
+  <p>Ролик загружается с сайта. Русские субтитры включены по умолчанию.</p>
   <div class="clips" id="clips"></div>
 
   <h3>3 · Обложка и Алексей</h3>
@@ -965,8 +966,8 @@ var SIX = [
  {k:'maezawa',n:'Yusaku Maezawa',ru:'Юсаку Маэдзава',co:'ZOZO',d:'Zozotown, онлайн-магазин моды',v:'$1,5 млрд',bio:['Начинал с продажи CD и пластинок по почте, затем создал Zozotown — крупнейший японский онлайн-молл модной одежды.','В 2019 году продал большую часть доли Yahoo Japan более чем за $2,3 млрд.','Коллекционирует современное искусство. В 2021 году провёл 12 дней на МКС.']}
 ];
 var CLIPS = {
- twelve:{film:'12',meta:'2007 · реж. Никита Михалков',len:'2–3 мин',scene:'Двенадцать присяжных решают судьбу человека, которого почти не знают',in:'',out:'',
-   from:'Старшина предлагает проголосовать сразу — одиннадцать рук «виновен»',to:'Присяжный (С. Маковецкий) объясняет: слишком быстро, а речь о жизни человека',q:'12 Михалков первое голосование присяжных'}
+ 'telenor-essay':{film:'Сочинение',meta:'Telenor · The Essay',len:'1 мин 20 сек',scene:'С русскими субтитрами',in:'',out:'',
+   from:'Школьница читает сочинение',to:'Титр Telenor',subtitles:'video/telenor-essay.ru.vtt'}
 };
 
 function load(k,d){try{var v=localStorage.getItem('2ch:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
@@ -1022,16 +1023,17 @@ function faceThumb(el,k,src,D){ var f=FACE[k]||[.5,.5,1]; el.style.backgroundIma
 var vidState={};
 $$('.slide.video').forEach(function(sl){
   var id=sl.dataset.clip, c=CLIPS[id];
-  sl.innerHTML='<div class="eb">Видеофрагмент · '+c.len+'</div><div class="vframe" data-int><video preload="auto" playsinline></video><div class="vcard"><div class="meta">'+c.meta+'</div><div class="film">«'+c.film+'»</div><div class="scene">'+c.scene+'</div><div class="play"></div><button class="miss" type="button">Фрагмент не загружен · выбрать файл</button></div><div class="endnote">→ дальше</div></div>';
+  sl.innerHTML='<div class="eb">Видеофрагмент · '+c.len+'</div><div class="vframe" data-int><video preload="metadata" playsinline controls><track kind="subtitles" label="Русские" srclang="ru" src="'+c.subtitles+'" default></video><div class="vcard"><div class="meta">'+c.meta+'</div><div class="film">«'+c.film+'»</div><div class="scene">'+c.scene+'</div><button class="play" type="button" aria-label="Воспроизвести видео" disabled></button><button class="miss" type="button" hidden>Фрагмент не загружен · выбрать файл</button></div><div class="endnote">→ дальше</div></div>';
   sl.dataset.steps=1;
   sl.dataset.cues='Титр «'+c.film+'». Подводка из текста.|Клик — видео. Начало: '+c.from+'. Конец: '+c.to+'. T — пауза.';
   var v=$('video',sl); vidState[id]={el:v,url:null,name:null,ok:false,err:false};
-  v.addEventListener('error',function(){ var st=vidState[id]; st.ok=false; st.err=!!st.url; refreshVidCard(id); renderClips(); });
-  v.addEventListener('loadedmetadata',function(){vidState[id].ok=true;refreshVidCard(id);renderClips();});
+  v.addEventListener('error',function(){ var st=vidState[id]; st.ok=false; st.err=true; refreshVidCard(id); renderClips(); });
+  v.addEventListener('loadedmetadata',function(){vidState[id].ok=true;vidState[id].err=false;refreshVidCard(id);renderClips();});
   try{ v.src='video/'+id+'.mp4'; }catch(e){}
+  $('.play',sl).addEventListener('click',function(e){e.stopPropagation(); if(sl===slides[cur] && step===0) next();});
   $('.miss',sl).addEventListener('click',function(e){e.stopPropagation();pickVideo(id)});
 });
-function refreshVidCard(id){var sl=$('.slide.video[data-clip="'+id+'"]'); if(sl) $('.miss',sl).style.display=vidState[id].ok?'none':'';}
+function refreshVidCard(id){var sl=$('.slide.video[data-clip="'+id+'"]'), st=vidState[id]; if(sl){ $('.play',sl).disabled=!st.ok; $('.miss',sl).hidden=!st.err; }}
 
 /* подвал */
 (function(){ var all=$$('.slide'); all.forEach(function(sl,i){ if(sl.hasAttribute('data-nofoot')) return; var f=document.createElement('div'); f.className='foot'; f.innerHTML='<span class="ft-t">Увидеть заново</span><span>'+String(i+1).padStart(2,'0')+'</span>'; sl.appendChild(f); }); })();
@@ -1086,13 +1088,13 @@ function playClip(id,sl){
   },100);
 }
 function fadeOut(v){ var n=0; clearInterval(fadeTimer); fadeTimer=setInterval(function(){ n++; v.volume=Math.max(0,1-n/6); if(n>=6) clearInterval(fadeTimer); },100); }
-function stopClip(id,sl){ var st=vidState[id]; if(!st) return; clearInterval(stopTimer); st.el.pause(); $('.vframe',sl).classList.remove('playing','ended'); }
+function stopClip(id,sl){ var st=vidState[id]; if(!st) return; clearInterval(stopTimer); clearInterval(fadeTimer); st.el.pause(); $('.vframe',sl).classList.remove('playing','ended'); }
 var pickFor=null;
 function pickVideo(id){ pickFor=id; var inp=$('#vidPick'); inp.value=''; inp.click(); }
 $('#vidPick').addEventListener('change',function(){
   var f=this.files&&this.files[0]; if(!f||!pickFor) return; var st=vidState[pickFor];
   if(st.url) URL.revokeObjectURL(st.url);
-  st.url=URL.createObjectURL(f); st.name=f.name; st.ok=false; st.err=false; st.el.src=st.url; st.el.load(); renderClips();
+  st.url=URL.createObjectURL(f); st.name=f.name; st.ok=false; st.err=false; st.el.querySelector('track')?.remove(); st.el.src=st.url; st.el.load(); renderClips();
 });
 function fmt(t){ if(!isFinite(t)) return '—'; t=Math.round(t); var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60; return (h?h+':':'')+(h&&m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
 function renderClips(){
@@ -1100,9 +1102,9 @@ function renderClips(){
   Object.keys(CLIPS).forEach(function(id){
     var c=CLIPS[id], st=vidState[id]||{};
     var idx=slides.indexOf($('.slide.video[data-clip="'+id+'"]'))+1;
-    var stat = st.err ? '<span class="st no">Браузер не открыл «'+esc(st.name)+'». Нужен MP4 (H.264)</span>' : st.ok ? '<span class="st ok">Готово: '+esc(st.name||('video/'+id+'.mp4'))+' · '+fmt(st.el.duration)+'</span>' : '<span class="st no">Файл не найден: положите video/'+id+'.mp4 или выберите файл</span>';
+    var stat = st.err ? '<span class="st no">Браузер не открыл «'+esc(st.name||id+'.mp4')+'». Нужен MP4 (H.264)</span>' : st.ok ? '<span class="st ok">Готово: '+esc(st.name||('video/'+id+'.mp4'))+' · '+fmt(st.el.duration)+'</span>' : '<span class="st no">Файл не найден: положите video/'+id+'.mp4 или выберите файл</span>';
     h+='<div class="clip" data-id="'+id+'"><div class="ti"><b>Слайд '+idx+' · «'+c.film+'» → video/'+id+'.mp4</b><span>Начало: '+c.from+'</span><span>Конец: '+c.to+'</span>'+stat+
-      '<span>Найти сцену: <a href="https://vkvideo.ru/?q='+encodeURIComponent(c.q)+'" target="_blank" rel="noopener">VK Видео</a> · <a href="https://rutube.ru/search/?query='+encodeURIComponent(c.q)+'" target="_blank" rel="noopener">Rutube</a></span></div>'+
+      '</div>'+
       '<label>с<input type="text" data-k="in" value="'+esc(c.in)+'" placeholder="ч:мм:сс"></label><label>по<input type="text" data-k="out" value="'+esc(c.out)+'" placeholder="ч:мм:сс"></label>'+
       '<div class="act"><button class="btn" data-a="pick">Файл…</button><button class="btn" data-a="go">Проверить</button></div></div>';
   });
@@ -1167,10 +1169,11 @@ $('#cloudIn').addEventListener('keydown',function(e){ e.stopPropagation();
 $('#cloudHide').addEventListener('click',function(){ $('#cloudbar').classList.remove('show'); });
 
 /* связь с опросом (Google Apps Script) */
-var CF=load('pagesCfg',{}), presenterKey='', DEFAULT_POLL_URL="";
+var CF=load('pagesCfg',{}), presenterKey='', DEFAULT_POLL_URL="https://script.google.com/macros/s/AKfycbywhfbkzOMaVosRuyeCFx8gAZYtL1cHFiqNsCPiIIbIFyAjPCAnUaRA6LdMBks9RG7gUw/exec";
 var presenterMode=new URLSearchParams(location.search).get('presenter')==='1';
 var CLOUD_SLIDES={'s-cloud1':'leader','s-cloud2':'partner','s-cloud3':'speaker'};
 var lastQ=null, pollIv=null, online=false, questionRequests=Promise.resolve();
+var resetting=false, responseEpoch=0;
 function pollUrl(){
   try{ var u=new URL(DEFAULT_POLL_URL);
     if(u.origin==='https://script.google.com' && /^\/macros\/s\/[\w-]+\/exec$/.test(u.pathname)) return u.origin+u.pathname;
@@ -1178,14 +1181,18 @@ function pollUrl(){
   return '';
 }
 function api(params){ var u=pollUrl(); if(!u) return Promise.reject(new Error('no-url'));
-  if(!presenterKey) return Promise.reject(new Error('no-key'));
-  var body=new URLSearchParams(params); body.set('key',presenterKey);
-  return fetch(u,{method:'POST',body:body,redirect:'follow',cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); }); }
+  var query=new URLSearchParams(params);
+  if(params.api==='setq' || params.api==='clear'){
+    if(!presenterMode || !presenterKey) return Promise.reject(new Error('no-key'));
+    query.set('key',presenterKey);
+  }
+  query.set('_',Date.now());
+  return fetch(u+'?'+query,{redirect:'follow',cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); }); }
 function wantedQ(){ var id=slides[cur].id; if(CLOUD_SLIDES[id]) return CLOUD_SLIDES[id];
   var last=slides.indexOf($('#s-cloud3')); return cur>last ? 'done' : 'wait'; }
 function pollSync(){
   var q=wantedQ();
-  if(pollUrl() && presenterKey && q!==lastQ){
+  if(pollUrl() && presenterMode && presenterKey && q!==lastQ){
     lastQ=q;
     questionRequests=questionRequests.then(function(){
       if(lastQ!==q) return;
@@ -1195,24 +1202,58 @@ function pollSync(){
     });
   }
   clearInterval(pollIv);
-  if(CLOUD_SLIDES[slides[cur].id] && pollUrl() && presenterKey){ fetchState(); pollIv=setInterval(fetchState,2500); }
+  if(CLOUD_SLIDES[slides[cur].id] && pollUrl()){ fetchState(); pollIv=setInterval(fetchState,2500); }
   liveBadge();
 }
-function fetchState(){ var key=CLOUD_SLIDES[slides[cur].id]; if(!key) return;
-  api({api:'state',q:key}).then(function(r){ if(!r.ok) throw new Error(r.error); online=true; SERVER[key]=r.words||[]; TOTAL[key]=r.total||0; var c=curCloud(); if(c&&c.dataset.cloud===key) layoutCloud(c); liveBadge(); })
-  .catch(function(){ online=false; liveBadge(); }); }
+function fetchState(){
+  var key=CLOUD_SLIDES[slides[cur].id], epoch=responseEpoch;
+  if(!key || resetting) return;
+  api({api:'state',q:key}).then(function(r){
+    if(epoch!==responseEpoch || resetting) return;
+    if(!r.ok || r.q!==key) throw new Error('state');
+    SERVER[key]=r.words||[]; TOTAL[key]=r.total||0;
+    var c=curCloud();
+    if(c && c.dataset.cloud===key){ online=true; layoutCloud(c); liveBadge(); }
+  }).catch(function(){
+    if(epoch===responseEpoch && CLOUD_SLIDES[slides[cur].id]===key){ online=false; liveBadge(); }
+  });
+}
 function plural(n){ var a=n%10,b=n%100; return a===1&&b!==11?'ответ':(a>=2&&a<=4&&(b<10||b>=20))?'ответа':'ответов'; }
-function liveBadge(){ var key=CLOUD_SLIDES[slides[cur].id]; $$('.js-live').forEach(function(el){ var n=key?TOTAL[key]:0; el.classList.toggle('on',online); $('span',el).textContent= pollUrl() ? (!presenterKey ? (presenterMode ? 'введите ключ ведущего' : 'голосование по QR-коду') : online ? n+' '+plural(n) : 'нет связи с опросом') : 'опрос не подключён'; }); }
+function liveBadge(){ var key=CLOUD_SLIDES[slides[cur].id]; $$('.js-live').forEach(function(el){ var n=key?TOTAL[key]:0; el.classList.toggle('on',online); $('span',el).textContent= pollUrl() ? (online ? n+' '+plural(n) : 'подключаемся к опросу') : 'опрос не подключён'; }); }
 function setStat(t,ok){ var s=$('#pollStat'); s.textContent=t; s.className='stat '+(ok?'ok':'no'); }
-$('#pollTest').addEventListener('click',function(){ setStat('Проверяю…',true);
+$('#pollTest').addEventListener('click',function(){
+  if(!presenterKey){ setStat('Введите ключ ведущего',false); return; }
+  setStat('Проверяю…',true);
   api({api:'ping'}).then(function(r){
-    if(!r.ok){ setStat(r.error==='key'?'Неверный ключ ведущего':'Сначала настройте Google Формы',false); return; }
-    lastQ=null; pollSync(); setStat('Связь есть, ключ верный',true);
-  }).catch(function(e){ setStat(e.message==='no-url'?'Опрос ещё не подключён':e.message==='no-key'?'Введите ключ ведущего':'Нет связи. Проверьте адрес и доступ к приложению',false); }); });
-var clearArm=false;
-$('#pollClear').addEventListener('click',function(){ var b=this; if(!clearArm){ clearArm=true; b.textContent='Начать новое голосование?'; setTimeout(function(){clearArm=false;b.textContent='Начать новое голосование'},3000); return; }
-  clearArm=false; b.textContent='Начать новое голосование';
-  api({api:'clear'}).then(function(r){ if(r.ok){ SERVER={leader:[],partner:[],speaker:[]}; TOTAL={leader:0,partner:0,speaker:0}; MANUAL={leader:[],partner:[],speaker:[]}; save('manual',MANUAL); setStat('Новое голосование началось',true); var c=curCloud(); if(c) layoutCloud(c); liveBadge(); } else setStat('Пароль не совпадает',false); }).catch(function(){ setStat('Нет связи',false); }); });
+    if(!r.ok) throw new Error('ping');
+    return api({api:'setq',q:r.q||'wait'});
+  }).then(function(r){
+    if(!r.ok){ setStat(r.error==='key'?'Неверный ключ ведущего':'Опрос ответил с ошибкой',false); return; }
+    lastQ=r.q; pollSync(); setStat('Связь есть, ключ верный',true);
+  }).catch(function(){ setStat('Нет связи с опросом',false); });
+});
+$('#pollClear').addEventListener('click',function(){
+  if(!presenterMode || resetting) return;
+  if(!presenterKey){ setStat('Введите ключ ведущего',false); return; }
+  if(!window.confirm('Удалить все ответы по трём вопросам из таблицы Google? Отменить удаление нельзя.')) return;
+  var button=this;
+  resetting=true; responseEpoch++; button.disabled=true;
+  setStat('Сбрасываю ответы…',true);
+  api({api:'clear',q:'all'}).then(function(r){
+    if(!r.ok){ setStat(r.error==='key'?'Неверный ключ ведущего':'Сервер не подтвердил сброс',false); return; }
+    SERVER={leader:[],partner:[],speaker:[]};
+    TOTAL={leader:0,partner:0,speaker:0};
+    MANUAL={leader:[],partner:[],speaker:[]};
+    picks={};
+    save('manual',MANUAL);
+    $$('.cloud').forEach(function(c){ c.classList.remove('has-pick'); });
+    var c=curCloud();
+    if(c) layoutCloud(c);
+    liveBadge();
+    setStat('Ответы сброшены',true);
+  }).catch(function(){ setStat('Нет связи. Сброс не подтверждён',false); })
+    .finally(function(){ resetting=false; button.disabled=false; fetchState(); });
+});
 
 function setText(sel,v){ $$(sel).forEach(function(e){e.textContent=v}) }
 function drawQR(){ var u=pollUrl(); ['#qr1','#qr2','#qr3'].forEach(function(sel){ var q=$(sel); if(!q) return; q.innerHTML='';
