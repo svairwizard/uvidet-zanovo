@@ -905,7 +905,7 @@ body{background:#0f121b;color:var(--ink);font-family:var(--sans);overflow:hidden
   <button id="bPrev" aria-label="Назад">←</button><span class="count" id="dockCount">1 / 1</span><button id="bNext" aria-label="Вперёд">→</button>
   <button id="bHud" title="Подсказки ведущему (O)">Подсказки</button>
   <button id="bGrid" title="Все слайды (G)">Слайды</button>
-  <button id="bPult" title="Пульт: опрос, видео, фото (S)">Пульт</button>
+  <button id="bPult" hidden>Настройки ведущего</button>
   <button id="bFs" title="Во весь экран (F)">Экран</button>
 </div>
 <div class="over" id="over"><div class="gridx" id="overGrid"></div></div>
@@ -917,10 +917,9 @@ body{background:#0f121b;color:var(--ink);font-family:var(--sans);overflow:hidden
   <h3>1 · Опрос через QR-код</h3>
   <p>Один QR-код открывает текущую Google Форму. Для управления вопросами и показа ответов введите ключ ведущего.</p>
   <div class="grid2">
-    <label>Адрес веб-приложения (…/exec)<input type="text" id="pollUrl" placeholder="https://script.google.com/macros/s/…/exec"></label>
     <label>Ключ ведущего<input type="password" id="pollKey" autocomplete="off" spellcheck="false"></label>
   </div>
-  <div class="row" style="margin-top:12px"><button class="btn" id="pollTest">Проверить связь</button><button class="btn" id="pollOpen">Открыть страницу для телефонов</button><button class="btn" id="pollClear">Начать новое голосование</button><span class="stat" id="pollStat"></span></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="pollTest">Проверить связь</button><button class="btn" id="pollClear">Начать новое голосование</button><span class="stat" id="pollStat"></span></div>
 
   <h3>2 · Видео «12»</h3>
   <p>Проще всего: вырезать фрагмент заранее и положить рядом с файлом презентации в папку <b>video</b> под именем twelve.mp4 — он подхватится сам. Можно и целый фильм: нажмите «Файл…», презентация начнёт с «с» и остановится на «по». Для нарезанного файла поле «с» оставьте пустым.</p>
@@ -1169,10 +1168,11 @@ $('#cloudHide').addEventListener('click',function(){ $('#cloudbar').classList.re
 
 /* связь с опросом (Google Apps Script) */
 var CF=load('pagesCfg',{}), presenterKey='', DEFAULT_POLL_URL="";
+var presenterMode=new URLSearchParams(location.search).get('presenter')==='1';
 var CLOUD_SLIDES={'s-cloud1':'leader','s-cloud2':'partner','s-cloud3':'speaker'};
 var lastQ=null, pollIv=null, online=false, questionRequests=Promise.resolve();
 function pollUrl(){
-  try{ var u=new URL((CF.pollUrl||DEFAULT_POLL_URL).trim());
+  try{ var u=new URL(DEFAULT_POLL_URL);
     if(u.origin==='https://script.google.com' && /^\/macros\/s\/[\w-]+\/exec$/.test(u.pathname)) return u.origin+u.pathname;
   }catch(e){}
   return '';
@@ -1202,14 +1202,13 @@ function fetchState(){ var key=CLOUD_SLIDES[slides[cur].id]; if(!key) return;
   api({api:'state',q:key}).then(function(r){ if(!r.ok) throw new Error(r.error); online=true; SERVER[key]=r.words||[]; TOTAL[key]=r.total||0; var c=curCloud(); if(c&&c.dataset.cloud===key) layoutCloud(c); liveBadge(); })
   .catch(function(){ online=false; liveBadge(); }); }
 function plural(n){ var a=n%10,b=n%100; return a===1&&b!==11?'ответ':(a>=2&&a<=4&&(b<10||b>=20))?'ответа':'ответов'; }
-function liveBadge(){ var key=CLOUD_SLIDES[slides[cur].id]; $$('.js-live').forEach(function(el){ var n=key?TOTAL[key]:0; el.classList.toggle('on',online); $('span',el).textContent= pollUrl() ? (!presenterKey ? 'введите ключ в Пульте' : online ? n+' '+plural(n) : 'нет связи с опросом') : 'опрос не подключён'; }); }
+function liveBadge(){ var key=CLOUD_SLIDES[slides[cur].id]; $$('.js-live').forEach(function(el){ var n=key?TOTAL[key]:0; el.classList.toggle('on',online); $('span',el).textContent= pollUrl() ? (!presenterKey ? (presenterMode ? 'введите ключ ведущего' : 'голосование по QR-коду') : online ? n+' '+plural(n) : 'нет связи с опросом') : 'опрос не подключён'; }); }
 function setStat(t,ok){ var s=$('#pollStat'); s.textContent=t; s.className='stat '+(ok?'ok':'no'); }
 $('#pollTest').addEventListener('click',function(){ setStat('Проверяю…',true);
   api({api:'ping'}).then(function(r){
     if(!r.ok){ setStat(r.error==='key'?'Неверный ключ ведущего':'Сначала настройте Google Формы',false); return; }
     lastQ=null; pollSync(); setStat('Связь есть, ключ верный',true);
-  }).catch(function(e){ setStat(e.message==='no-url'?'Вставьте адрес веб-приложения (…/exec)':e.message==='no-key'?'Введите ключ ведущего':'Нет связи. Проверьте адрес и доступ к приложению',false); }); });
-$('#pollOpen').addEventListener('click',function(){ if(pollUrl()) window.open(pollUrl(),'_blank'); });
+  }).catch(function(e){ setStat(e.message==='no-url'?'Опрос ещё не подключён':e.message==='no-key'?'Введите ключ ведущего':'Нет связи. Проверьте адрес и доступ к приложению',false); }); });
 var clearArm=false;
 $('#pollClear').addEventListener('click',function(){ var b=this; if(!clearArm){ clearArm=true; b.textContent='Начать новое голосование?'; setTimeout(function(){clearArm=false;b.textContent='Начать новое голосование'},3000); return; }
   clearArm=false; b.textContent='Начать новое голосование';
@@ -1218,17 +1217,17 @@ $('#pollClear').addEventListener('click',function(){ var b=this; if(!clearArm){ 
 function setText(sel,v){ $$(sel).forEach(function(e){e.textContent=v}) }
 function drawQR(){ var u=pollUrl(); ['#qr1','#qr2','#qr3'].forEach(function(sel){ var q=$(sel); if(!q) return; q.innerHTML='';
   if(u && window.QRCode){ try{ new QRCode(q,{text:u,width:236,height:236,colorDark:'#1A1E2C',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M}); return; }catch(e){} }
-  var d=document.createElement('div'); d.className='noqr'; d.textContent=u||'Подключите опрос в Пульте (S)'; q.appendChild(d); }); }
+  var d=document.createElement('div'); d.className='noqr'; d.textContent=u||'Опрос ещё не подключён'; q.appendChild(d); }); }
 function applyCfg(){
   drawQR();
   if(CF.title){ $('#cv-title').textContent=CF.title; setText('.foot .ft-t',CF.title); } if(CF.sub) $('#cv-sub').textContent=CF.sub; if(CF.name){ $('#cv-name').textContent=CF.name; $('#cv-name2').textContent=CF.name; } if(CF.place) $('#cv-place').textContent=CF.place;
   if(CF.team) $('#teamSize').textContent=CF.team;
 }
-var FIELDS={pollUrl:'pollUrl',cfTitle:'title',cfSub:'sub',cfName:'name',cfPlace:'place',cfTeam:'team'};
-var DEFS={title:$('#cv-title').textContent,sub:$('#cv-sub').textContent,name:$('#cv-name').textContent,place:$('#cv-place').textContent,team:'70',pollUrl:DEFAULT_POLL_URL};
+var FIELDS={cfTitle:'title',cfSub:'sub',cfName:'name',cfPlace:'place',cfTeam:'team'};
+var DEFS={title:$('#cv-title').textContent,sub:$('#cv-sub').textContent,name:$('#cv-name').textContent,place:$('#cv-place').textContent,team:'70'};
 Object.keys(FIELDS).forEach(function(id){ var el=$('#'+id), k=FIELDS[id];
   el.value=CF[k]!=null?CF[k]:(DEFS[k]||'');
-  el.addEventListener('input',function(){ CF[k]=el.value; save('pagesCfg',CF); if(k==='pollUrl'){ lastQ=null; } applyCfg(); });
+  el.addEventListener('input',function(){ CF[k]=el.value; save('pagesCfg',CF); applyCfg(); });
   el.addEventListener('keydown',function(e){e.stopPropagation(); if(e.key==='Escape') closePult();});
 });
 $('#pollKey').addEventListener('input',function(){ presenterKey=this.value.trim(); lastQ=null; online=false; liveBadge(); });
@@ -1256,7 +1255,8 @@ function grid(){ var g=$('#overGrid'); g.innerHTML='';
   $('#over').classList.add('show'); }
 $('#over').addEventListener('click',function(e){ if(e.target===this) this.classList.remove('show'); });
 $('#bGrid').addEventListener('click',grid);
-$('#bPult').addEventListener('click',openPult);
+$('#bPult').hidden=!presenterMode;
+if(presenterMode) $('#bPult').addEventListener('click',openPult);
 $('#bFs').addEventListener('click',function(){fs()});
 $('#bPrev').addEventListener('click',function(e){e.stopPropagation();prev()});
 $('#bNext').addEventListener('click',function(e){e.stopPropagation();next()});
@@ -1278,7 +1278,6 @@ document.addEventListener('keydown',function(e){
   else if('fFаА'.indexOf(k)>=0||k==='F5'){ e.preventDefault(); fs(); }
   else if('oOщЩ'.indexOf(k)>=0){ $('#bHud').click(); }
   else if('gGпП'.indexOf(k)>=0){ grid(); }
-  else if('sSыЫ'.indexOf(k)>=0){ openPult(); }
   else if('tTеЕ'.indexOf(k)>=0){ var sl=slides[cur]; if(sl.classList.contains('video')){ var v=vidState[sl.dataset.clip].el; if(v.paused) v.play().catch(function(){}); else v.pause(); } }
   else if(k==='+'||k==='='){ if(curCloud()){ e.preventDefault(); $('#cloudbar').classList.add('show'); $('#cloudIn').focus(); } }
 });
