@@ -135,6 +135,10 @@ body{background:#0f121b;color:var(--ink);font-family:var(--sans);overflow:hidden
 .qcol{width:330px;flex:none;display:flex;flex-direction:column;gap:14px}
 .qr{width:236px;height:236px;background:#fff;padding:47px;border-radius:14px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;box-sizing:content-box}
 .qr img,.qr canvas{width:236px!important;height:236px!important;image-rendering:pixelated}
+.qr [hidden],.qcap[hidden]{display:none!important}
+.qr-status{display:grid;justify-items:center;gap:18px;text-align:center;color:var(--ink);font:700 23px/1.3 var(--sans)}
+.pollStart{background:var(--navy);color:var(--cream);font:700 21px/1.2 var(--sans);padding:14px 18px;border:0;border-radius:8px;cursor:pointer}
+.pollStart:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .qr .noqr{font:700 22px/1.35 var(--sans);color:var(--ink);text-align:center;word-break:break-all;padding:8px}
 .qcap{font:400 21px/1.4 var(--sans);color:var(--mute-d)}
 .cloud-wrap{position:relative;flex:1;border:2px dashed rgba(201,164,92,.45);border-radius:14px;background:rgba(35,42,62,.55);min-height:0}
@@ -449,7 +453,7 @@ body{background:#0f121b;color:var(--ink);font-family:var(--sans);overflow:hidden
   <div class="tx-s" style="margin-top:12px">Пишите первое, что приходит в голову — здесь как раз не надо долго думать.</div>
   <div class="live js-live"><i></i><span>опрос не подключён</span></div>
   <div class="row" style="flex:1;margin-top:30px;min-height:0">
-    <div class="qcol"><div class="qr" id="qr1"></div><div class="qcap">Наведите камеру телефона на QR-код. Вопросы будут меняться сами — страницу не закрывайте.</div></div>
+    <div class="qcol"><div class="qr"><div class="qr-code" id="qr1" hidden></div><div class="qr-status"><span class="qr-message" aria-live="polite">Проверяем опрос…</span><button class="pollStart" type="button" hidden>Открыть вопрос</button></div></div><div class="qcap">Наведите камеру телефона на QR-код. Вопросы будут меняться сами — страницу не закрывайте.</div></div>
     <div class="cloud-wrap"><div class="cloud" data-cloud="leader"></div></div>
   </div>
 </section>
@@ -467,7 +471,7 @@ body{background:#0f121b;color:var(--ink);font-family:var(--sans);overflow:hidden
   <div class="tx-s" style="margin-top:12px">Представьте, что выбираете человека, с которым будете вместе вести бизнес.</div>
   <div class="live js-live"><i></i><span>опрос не подключён</span></div>
   <div class="row" style="flex:1;margin-top:30px;min-height:0">
-    <div class="qcol"><div class="qr" id="qr2"></div><div class="qcap">Тот же QR, что и в первом вопросе.</div>
+    <div class="qcol"><div class="qr"><div class="qr-code" id="qr2" hidden></div><div class="qr-status"><span class="qr-message" aria-live="polite">Проверяем опрос…</span><button class="pollStart" type="button" hidden>Открыть вопрос</button></div></div><div class="qcap">Тот же QR, что и в первом вопросе.</div>
       <div class="it g" data-s="1" style="font-size:30px;margin-top:20px">Партнёра ещё нет. А&nbsp;требования к нему — уже есть.</div></div>
     <div class="cloud-wrap"><div class="cloud" data-cloud="partner"></div></div>
   </div>
@@ -479,7 +483,7 @@ body{background:#0f121b;color:var(--ink);font-family:var(--sans);overflow:hidden
   <div class="tx-s" style="margin-top:12px">И последний вопрос.</div>
   <div class="live js-live"><i></i><span>опрос не подключён</span></div>
   <div class="row" style="flex:1;margin-top:30px;min-height:0">
-    <div class="qcol"><div class="qr" id="qr3"></div><div class="qcap">Тот же QR, что и в первом вопросе.</div>
+    <div class="qcol"><div class="qr"><div class="qr-code" id="qr3" hidden></div><div class="qr-status"><span class="qr-message" aria-live="polite">Проверяем опрос…</span><button class="pollStart" type="button" hidden>Открыть вопрос</button></div></div><div class="qcap">Тот же QR, что и в первом вопросе.</div>
       <div class="it g" data-s="1" style="font-size:30px;margin-top:20px">Спасибо. Очень вовремя я это узнала.</div></div>
     <div class="cloud-wrap"><div class="cloud" data-cloud="speaker"></div></div>
   </div>
@@ -918,10 +922,7 @@ body{background:#0f121b;color:var(--ink);font-family:var(--sans);overflow:hidden
 
   <h3>1 · Опрос через QR-код</h3>
   <p>Один QR-код открывает текущий вопрос. При запуске показа вопросы на телефонах будут меняться вместе со слайдами.</p>
-  <div id="legacyPollKey" class="grid2" hidden>
-    <label>Ключ ведущего<input type="password" id="pollKey" autocomplete="off" spellcheck="false"></label>
-  </div>
-  <div class="row" style="margin-top:12px"><button class="btn" id="pollTest">Проверить связь</button><button class="btn" id="pollClear" disabled>Начать новое голосование</button><span class="stat" id="pollStat"></span></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="pollTest">Проверить связь</button><button class="btn" id="pollClear">Начать новое голосование</button><span class="stat" id="pollStat"></span></div>
 
   <h3>2 · Видео «Сочинение»</h3>
   <p>Ролик загружается с сайта. Русские субтитры включены по умолчанию.</p>
@@ -1024,7 +1025,7 @@ function faceThumb(el,k,src,D){ var f=FACE[k]||[.5,.5,1]; el.style.backgroundIma
 var vidState={};
 $$('.slide.video').forEach(function(sl){
   var id=sl.dataset.clip, c=CLIPS[id];
-  sl.innerHTML='<div class="eb">Видеофрагмент · '+c.len+'</div><div class="vframe" data-int><video preload="metadata" playsinline controls><track kind="subtitles" label="Русские" srclang="ru" src="'+c.subtitles+'" default></video><div class="vcard"><div class="meta">'+c.meta+'</div><div class="film">«'+c.film+'»</div><div class="scene">'+c.scene+'</div><button class="play" type="button" aria-label="Воспроизвести видео" disabled></button><button class="miss" type="button" hidden>Фрагмент не загружен · выбрать файл</button></div><div class="endnote">→ дальше</div></div>';
+  sl.innerHTML='<div class="eb">Видеофрагмент · '+c.len+'</div><div class="vframe" data-int><video preload="metadata" playsinline controls>'+(c.subtitles?'<track kind="subtitles" label="Русские" srclang="ru" src="'+c.subtitles+'" default>':'')+'</video><div class="vcard"><div class="meta">'+c.meta+'</div><div class="film">«'+c.film+'»</div><div class="scene">'+c.scene+'</div><button class="play" type="button" aria-label="Воспроизвести видео" disabled></button><button class="miss" type="button" hidden>Фрагмент не загружен · выбрать файл</button></div><div class="endnote">→ дальше</div></div>';
   sl.dataset.steps=1;
   sl.dataset.cues='Титр «'+c.film+'». Подводка из текста.|Клик — видео. Начало: '+c.from+'. Конец: '+c.to+'. T — пауза.';
   var v=$('video',sl); vidState[id]={el:v,url:null,name:null,ok:false,err:false};
@@ -1054,8 +1055,13 @@ function apply(){
   try{ history.replaceState(null,'','#s'+(cur+1)); }catch(e){}
 }
 function go(i,s){
+  var previous=cur;
   if(i!==cur) leave(slides[cur]);
-  cur=Math.max(0,Math.min(slides.length-1,i)); step=s==null?0:Math.max(0,Math.min(maxStep(cur),s));
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  if(deckReady && cur!==previous){
+    online=false;
+    if(CLOUD_SLIDES[slides[cur].id]) pollEnabled=true;
+  } step=s==null?0:Math.max(0,Math.min(maxStep(cur),s));
   $('#bio').classList.remove('show'); apply();
 }
 function next(){ var sl=slides[cur]; if(sl.classList.contains('video') && step===0 && !vidState[sl.dataset.clip].ok){ if(cur<slides.length-1) go(cur+1,0); return; }
@@ -1171,45 +1177,93 @@ $('#cloudIn').addEventListener('keydown',function(e){ e.stopPropagation();
   if(e.key==='Escape'){ $('#cloudbar').classList.remove('show'); this.blur(); } });
 $('#cloudHide').addEventListener('click',function(){ $('#cloudbar').classList.remove('show'); });
 
-/* связь с опросом (Google Apps Script) */
-var CF=load('pagesCfg',{}), presenterKey='';
-var presenterMode=new URLSearchParams(location.search).get('presenter')==='1';
+/* опрос */
+var CF=load('pagesCfg',{});
+var presenterMode=location.protocol==='file:' || new URLSearchParams(location.search).get('presenter')==='1';
 var CLOUD_SLIDES={'s-cloud1':'leader','s-cloud2':'partner','s-cloud3':'speaker'};
-var lastQ=null, pollIv=null, online=false, questionRequests=Promise.resolve();
+var pollEnabled=presenterMode, hasOpenedQuestion=false, deckReady=false;
+var pollIv=null, serverQuestion=null, questionPending=null, questionVersion=0;
+var readingQuestion=false, checkedQuestion=false, pollIssue=false, online=false;
 var resetting=false, responseEpoch=0;
-var backendRequiresKey=null, pollEnabled=false;
+
 function pollUrl(){
-  try{ var u=new URL(DEFAULT_POLL_URL);
+  try{
+    var u=new URL(DEFAULT_POLL_URL);
     if(u.origin==='https://script.google.com' && /^\/macros\/s\/[\w-]+\/exec$/.test(u.pathname)) return u.origin+u.pathname;
   }catch(e){}
   return '';
 }
-function api(params){ var u=pollUrl(); if(!u) return Promise.reject(new Error('no-url'));
+function api(params){
+  var u=pollUrl();
+  if(!u) return Promise.reject(new Error('no-url'));
   var query=new URLSearchParams(params);
-  if(params.api==='setq' || params.api==='clear'){
-    if(!presenterMode || backendRequiresKey===null) return Promise.reject(new Error('not-ready'));
-    if(backendRequiresKey){
-      if(!presenterKey) return Promise.reject(new Error('no-key'));
-      query.set('key',presenterKey);
-    }
-  }
   query.set('_',Date.now());
-  return fetch(u+'?'+query,{redirect:'follow',cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); }); }
-function wantedQ(){ var id=slides[cur].id; if(CLOUD_SLIDES[id]) return CLOUD_SLIDES[id];
-  var last=slides.indexOf($('#s-cloud3')); return cur>last ? 'done' : 'wait'; }
-function pollSync(){
+  var options={redirect:'follow',cache:'no-store'};
+  if(typeof AbortSignal!=='undefined' && AbortSignal.timeout) options.signal=AbortSignal.timeout(8000);
+  return fetch(u+'?'+query,options).then(function(r){
+    if(!r.ok) throw new Error('http '+r.status);
+    return r.json();
+  });
+}
+function wantedQ(){
+  var key=CLOUD_SLIDES[slides[cur].id];
+  if(key) return key;
+  if(!hasOpenedQuestion) return null;
+  return cur>slides.indexOf($('#s-cloud3'))?'done':'wait';
+}
+function syncQuestion(){
   var q=wantedQ();
-  if(pollUrl() && presenterMode && pollEnabled && q!==lastQ){
-    lastQ=q;
-    questionRequests=questionRequests.then(function(){
-      if(lastQ!==q) return;
-      return api({api:'setq',q:q}).then(function(r){
-        if(!r.ok){ if(lastQ===q) lastQ=null; setStat(r.error==='key'?'Неверный ключ ведущего':'Не удалось переключить вопрос',false); }
-      }).catch(function(){ if(lastQ===q) lastQ=null; });
-    });
+  if(!pollEnabled || !q) return;
+  if(CLOUD_SLIDES[slides[cur].id]) hasOpenedQuestion=true;
+  if(questionPending || serverQuestion===q) return;
+  questionPending=q; questionVersion++;
+  liveBadge();
+  api({api:'setq',q:q}).then(function(r){
+    if(!r.ok || r.q!==q) throw new Error('question');
+    serverQuestion=q; checkedQuestion=true; pollIssue=false;
+  }).catch(function(){
+    pollIssue=true;
+  }).finally(function(){
+    questionPending=null;
+    liveBadge();
+    if(q!==wantedQ()) syncQuestion();
+    stopIdlePolling();
+  });
+}
+function readQuestion(){
+  if(readingQuestion || questionPending) return;
+  var version=questionVersion;
+  readingQuestion=true;
+  api({api:'ping'}).then(function(r){
+    if(version!==questionVersion) return;
+    if(!r.ok) throw new Error('ping');
+    serverQuestion=r.q; checkedQuestion=true; pollIssue=false;
+  }).catch(function(){
+    if(version===questionVersion){ pollIssue=true; serverQuestion=null; }
+  }).finally(function(){
+    readingQuestion=false;
+    liveBadge();
+  });
+}
+function stopIdlePolling(){
+  if(!CLOUD_SLIDES[slides[cur].id] && (!wantedQ() || wantedQ()===serverQuestion)){
+    clearInterval(pollIv); pollIv=null;
   }
-  clearInterval(pollIv);
-  if(CLOUD_SLIDES[slides[cur].id] && pollUrl()){ fetchState(); pollIv=setInterval(fetchState,2500); }
+}
+function pollTick(){
+  syncQuestion();
+  if(CLOUD_SLIDES[slides[cur].id]){
+    readQuestion();
+    fetchState();
+  }
+}
+function pollSync(){
+  clearInterval(pollIv); pollIv=null;
+  var q=wantedQ();
+  if(pollUrl() && (CLOUD_SLIDES[slides[cur].id] || (pollEnabled && q && q!==serverQuestion))){
+    pollTick();
+    pollIv=setInterval(pollTick,2700);
+  }
   liveBadge();
 }
 function fetchState(){
@@ -1225,62 +1279,60 @@ function fetchState(){
     if(epoch===responseEpoch && CLOUD_SLIDES[slides[cur].id]===key){ online=false; liveBadge(); }
   });
 }
-function plural(n){ var a=n%10,b=n%100; return a===1&&b!==11?'ответ':(a>=2&&a<=4&&(b<10||b>=20))?'ответа':'ответов'; }
-function liveBadge(){ var key=CLOUD_SLIDES[slides[cur].id]; $$('.js-live').forEach(function(el){ var n=key?TOTAL[key]:0; el.classList.toggle('on',online); $('span',el).textContent= pollUrl() ? (online ? n+' '+plural(n) : 'подключаемся к опросу') : 'опрос не подключён'; }); }
-function setStat(t,ok){ var s=$('#pollStat'); s.textContent=t; s.className='stat '+(ok?'ok':'no'); }
-function activatePoll(r){
-  pollEnabled=true; lastQ=r.q;
-  pollSync();
-  setStat('Связь есть. Опрос готов к показу',true);
+function plural(n){
+  var a=n%10,b=n%100;
+  return a===1&&b!==11?'ответ':(a>=2&&a<=4&&(b<10||b>=20))?'ответа':'ответов';
 }
-function checkPoll(enable){
-  if(!presenterMode) return;
+function liveBadge(){
+  var key=CLOUD_SLIDES[slides[cur].id];
+  if(!key) return;
+  var sl=slides[cur], qr=$('.qr-code',sl), status=$('.qr-status',sl);
+  var open=serverQuestion===key && !pollIssue;
+  var checking=!pollIssue && (questionPending===key || (!checkedQuestion && !pollEnabled));
+  qr.hidden=!open; status.hidden=open; $('.qcap',sl).hidden=!open;
+  $('.pollStart',sl).hidden=checking;
+  $('.qr-message',sl).textContent=pollIssue ? 'Не удалось открыть опрос' :
+    checking ? (pollEnabled?'Открываем вопрос…':'Проверяем опрос…') : 'Вопрос ещё не открыт';
+  $('.pollStart',sl).textContent=pollIssue?'Повторить':'Открыть вопрос';
+  var badge=$('.js-live',sl);
+  badge.classList.toggle('on',open && online);
+  $('span',badge).textContent=open && online ? TOTAL[key]+' '+plural(TOTAL[key]) :
+    open ? 'вопрос открыт' : pollIssue ? 'проверьте интернет' : 'вопрос пока закрыт';
+}
+$$('.pollStart').forEach(function(button){
+  button.addEventListener('click',function(){
+    pollEnabled=true; pollIssue=false; pollSync();
+  });
+});
+function setStat(t,ok){
+  var s=$('#pollStat');
+  s.textContent=t; s.className='stat '+(ok?'ok':'no');
+}
+function checkPoll(){
   setStat('Проверяю…',true);
   api({api:'ping'}).then(function(r){
-    if(!r.ok) throw new Error('ping');
-    var needsKey=r.requiresKey!==false;
-    if(backendRequiresKey!==needsKey){ pollEnabled=false; lastQ=null; }
-    backendRequiresKey=needsKey;
-    $('#legacyPollKey').hidden=!needsKey;
-    $('#pollClear').disabled=resetting;
-    $('#pollClear').textContent=needsKey?'Сбросить ответы':'Начать новое голосование';
-    if(!enable){
-      setStat(needsKey?'Текущая версия опроса использует ключ':'Опрос работает без ключа',true);
-    }else if(!needsKey){
-      activatePoll(r);
-    }else if(!presenterKey){
-      setStat('Введите ключ ведущего',false);
-    }else{
-      return api({api:'setq',q:r.q||'wait'}).then(function(check){
-        if(check.ok) activatePoll(check);
-        else setStat(check.error==='key'?'Неверный ключ ведущего':'Опрос ответил с ошибкой',false);
-      });
-    }
+    if(!r.ok || r.requiresKey!==false) throw new Error('ping');
+    setStat('Связь есть. Опрос работает без ключа',true);
   }).catch(function(){ setStat('Нет связи с опросом',false); });
 }
-$('#pollTest').addEventListener('click',function(){ checkPoll(true); });
+$('#pollTest').addEventListener('click',checkPoll);
 $('#pollClear').addEventListener('click',function(){
-  if(!presenterMode || resetting || backendRequiresKey===null) return;
-  if(backendRequiresKey && !presenterKey){ setStat('Введите ключ ведущего',false); return; }
-  var message=backendRequiresKey
-    ? 'Удалить все ответы по трём вопросам из таблицы Google? Отменить удаление нельзя.'
-    : 'Начать новое голосование? Уже собранные ответы останутся в таблице Google.';
-  if(!window.confirm(message)) return;
+  if(!presenterMode || resetting) return;
+  if(!window.confirm('Начать новое голосование? Уже собранные ответы останутся в таблице Google.')) return;
   var button=this;
   resetting=true; responseEpoch++; button.disabled=true;
-  setStat('Сбрасываю ответы…',true);
+  setStat('Начинаю новый раунд…',true);
   api({api:'clear',q:'all'}).then(function(r){
-    if(!r.ok){ setStat(r.error==='key'?'Неверный ключ ведущего':'Сервер не подтвердил сброс',false); return; }
+    if(!r.ok) throw new Error('reset');
     SERVER={leader:[],partner:[],speaker:[]};
     TOTAL={leader:0,partner:0,speaker:0};
-    MANUAL={leader:[],partner:[],speaker:[]};
-    picks={};
+    MANUAL={leader:[],partner:[],speaker:[]}; picks={};
     save(manualStorageKey,MANUAL);
     $$('.cloud').forEach(function(c){ c.classList.remove('has-pick'); });
     var c=curCloud();
     if(c) layoutCloud(c);
     liveBadge();
-    setStat(backendRequiresKey?'Ответы сброшены':'Новое голосование началось. История в таблице сохранена',true);
+    setStat('Новое голосование началось. История в таблице сохранена',true);
   }).catch(function(){ setStat('Нет связи. Сброс не подтверждён',false); })
     .finally(function(){ resetting=false; button.disabled=false; fetchState(); });
 });
@@ -1288,7 +1340,9 @@ $('#pollClear').addEventListener('click',function(){
 function setText(sel,v){ $$(sel).forEach(function(e){e.textContent=v}) }
 function drawQR(){ var u=pollUrl(); ['#qr1','#qr2','#qr3'].forEach(function(sel){ var q=$(sel); if(!q) return; q.innerHTML='';
   if(u && window.QRCode){ try{ new QRCode(q,{text:u,width:236,height:236,colorDark:'#1A1E2C',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M}); return; }catch(e){} }
-  var d=document.createElement('div'); d.className='noqr'; d.textContent=u||'Опрос ещё не подключён'; q.appendChild(d); }); }
+  var d=document.createElement(u?'a':'div'); d.className='noqr';
+  if(u){d.href=u;d.target='_blank';d.rel='noopener';}
+  d.textContent=u?'Открыть опрос':'Опрос ещё не подключён'; q.appendChild(d); }); }
 function applyCfg(){
   drawQR();
   if(CF.title){ $('#cv-title').textContent=CF.title; setText('.foot .ft-t',CF.title); } if(CF.sub) $('#cv-sub').textContent=CF.sub; if(CF.name){ $('#cv-name').textContent=CF.name; $('#cv-name2').textContent=CF.name; } if(CF.place) $('#cv-place').textContent=CF.place;
@@ -1301,17 +1355,15 @@ Object.keys(FIELDS).forEach(function(id){ var el=$('#'+id), k=FIELDS[id];
   el.addEventListener('input',function(){ CF[k]=el.value; save('pagesCfg',CF); applyCfg(); });
   el.addEventListener('keydown',function(e){e.stopPropagation(); if(e.key==='Escape') closePult();});
 });
-$('#pollKey').addEventListener('input',function(){ presenterKey=this.value.trim(); pollEnabled=false; lastQ=null; });
-$('#pollKey').addEventListener('keydown',function(e){e.stopPropagation(); if(e.key==='Escape') closePult();});
 
 
 /* пульт, подсказки, обзор */
-function openPult(){ checkPoll(false); renderClips(); var p=load('pos',0); var rb=$('#resumeBtn'); if(p>0 && p!==cur){ rb.hidden=false; rb.textContent='Вернуться к слайду '+(p+1); rb.onclick=function(){closePult();go(p,0)} } else rb.hidden=true; $('#pult').classList.add('show'); }
+function openPult(){ checkPoll(); renderClips(); var p=load('pos',0); var rb=$('#resumeBtn'); if(p>0 && p!==cur){ rb.hidden=false; rb.textContent='Вернуться к слайду '+(p+1); rb.onclick=function(){closePult();go(p,0)} } else rb.hidden=true; $('#pult').classList.add('show'); }
 function closePult(){ $('#pult').classList.remove('show'); }
 $('#pultClose').addEventListener('click',closePult);
 $('#pult').addEventListener('click',function(e){ if(e.target===this) closePult(); });
-$('#startShow').addEventListener('click',function(){ closePult(); fs(true); go(0,0); if(!pollEnabled) checkPoll(true); });
-function fs(on){ var d=document; try{ if(!d.fullscreenElement){ var p=d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen(); if(p&&p.catch) p.catch(function(){}); } else if(!on){ d.exitFullscreen(); } }catch(e){} }
+$('#startShow').addEventListener('click',function(){ closePult(); fs(true); pollEnabled=true; go(0,0); });
+function fs(on){ var d=document; try{ if(!d.fullscreenElement){ pollEnabled=true; pollSync(); var p=d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen(); if(p&&p.catch) p.catch(function(){}); } else if(!on){ d.exitFullscreen(); } }catch(e){} }
 var hudOn=false;
 function ui(){
   $('#dockCount').textContent=(cur+1)+' / '+slides.length;
@@ -1335,7 +1387,7 @@ document.addEventListener('click',function(e){ var b=e.target.closest('#dock but
 
 var num='';
 document.addEventListener('keydown',function(e){
-  if(e.target.matches('input,textarea')) return;
+  if(e.target.matches('input,textarea') || (e.target.matches('.pollStart') && (e.key==='Enter'||e.key===' '))) return;
   var k=e.key;
   if($('#pult').classList.contains('show')){ if(k==='Escape') closePult(); return; }
   if($('#over').classList.contains('show')){ if(k==='Escape'||k==='g'||k==='п') $('#over').classList.remove('show'); return; }
@@ -1363,7 +1415,12 @@ window.addEventListener('resize',fit); fit();
 
 window.__deck={go:go,n:function(){return slides.length},max:maxStep,title:function(i){return slides[i].dataset.title}};
 applyCfg();
-var h0=(location.hash||'').match(/^#s(\d+)$/); go(h0?Math.min(+h0[1]-1,slides.length-1):0,0);
+function openSlideLink(){
+  var hash=(location.hash||'').match(/^#s(\d+)$/);
+  go(hash?Math.min(+hash[1]-1,slides.length-1):0,0);
+}
+openSlideLink(); deckReady=true;
+window.addEventListener('hashchange',openSlideLink);
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ var c=curCloud(); if(c) layoutCloud(c); });
 })();
 </script>
